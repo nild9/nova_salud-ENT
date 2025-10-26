@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Salud | Inicio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/botones.css">
+  <button id="btnCerrarSesion">🚪</button>
+  
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poppins:wght@400;500;600&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top left, #b9c6ff, #a47cf3, #5f5de0);
+    overflow: hidden;
+    color: #fff;
+    animation: cambiarFondo 12s infinite alternate;
+  }
+
+  @keyframes cambiarFondo {
+    0% { background: radial-gradient(circle at top left, #b9c6ff, #a47cf3, #5f5de0); }
+    50% { background: radial-gradient(circle at bottom right, #9ed2f5, #cba9ff, #706de3); }
+    100% { background: radial-gradient(circle at top left, #b9c6ff, #a47cf3, #5f5de0); }
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    padding: 15px 40px;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 25px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 10;
+  }
+
+  header h1 {
+    font-family: 'Kaushan Script', cursive;
+    font-size: 2.3em;
+    color: #fff;
+    text-shadow: 0 0 12px rgba(255,255,255,0.6);
+  }
+
+  .logo {
+    height: 70px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
+  }
+  .logo:hover { transform: scale(1.08) rotate(5deg); }
+
+  nav button {
+    border: none; padding: 10px 20px; margin: 0 6px;
+    border-radius: 15px; cursor: pointer;
+    font-weight: 600; font-family: 'Poppins', cursive; font-style: italic;
+    color: #fff; transition: all 0.3s ease; box-shadow: 0 0 15px rgba(255,255,255,0.15);
+  }
+
+  nav button#btnInicio { background-color: #a9bdfd; }
+  nav button#btnInventario { background-color: #9dd4f2; }
+  nav button#btnVentas { background-color: #b4e6c1; }
+  nav button#btnClientes { background-color: #f7c7b0; }
+  nav button:hover { transform: scale(1.1); box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+
+  main { text-align: center; margin-top: 80px; position: relative; z-index: 10; }
+  main h2 { font-family: 'Kaushan Script', cursive; font-size: 2.5rem; color: #ffffff; text-shadow: 0 0 12px rgba(255,255,255,0.6); }
+  main p { color: #f3f3f3; font-weight: 500; font-style: italic; margin-bottom: 25px; font-size: 1.1rem; }
+  .main-logo { width: 360px; border-radius: 25px; box-shadow: 0 0 35px rgba(255,255,255,0.35); cursor: pointer; transition: all 0.4s ease; }
+  .main-logo:hover { transform: scale(1.05); box-shadow: 0 0 45px rgba(255,255,255,0.5); }
+
+  #cargando { text-align: center; margin-top: 100px; font-size: 1.4em; color: #fff; font-weight: 600; font-style: italic; text-shadow: 0 0 10px rgba(255,255,255,0.4); }
+
+  #btnCerrarSesion {
+    position: fixed; bottom: 30px; right: 30px; width: 65px; height: 65px;
+    border-radius: 50%; border: none;
+    background: linear-gradient(145deg, #6a11cb, #2575fc);
+    color: #fff; font-size: 1.8em; font-weight: bold; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); transition: all 0.3s; z-index: 1000;
+  }
+  #btnCerrarSesion:hover { transform: scale(1.1) rotate(-5deg); box-shadow: 0 0 25px rgba(255,255,255,0.7); }
+
+  /* MODAL PERFIL */
+  #perfilModal {
+    display: none; position: fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.5); justify-content: center; align-items:center; z-index:2000;
+  }
+  .perfil-contenido {
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(25px); color: #fff;
+    padding: 35px; border-radius: 20px; width: 350px; text-align:center; box-shadow:0 0 30px rgba(255,255,255,0.3);
+    animation: aparecer 0.3s ease;
+  }
+  .cerrarPerfil { position:absolute; top:10px; right:15px; background:transparent; border:none; font-size:1.6em; color:#fff; cursor:pointer; transition:0.3s; }
+  .cerrarPerfil:hover { color:#ffb6b6; transform:scale(1.2); }
+
+  @keyframes aparecer { from {opacity:0; transform:scale(0.8);} to {opacity:1; transform:scale(1);} }
+
+  /* ===== NUEVO DISEÑO DE REPORTE ===== */
+  #modalReporte {
+    display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:2000; overflow:auto; padding:20px;
+  }
+
+  .contenidoReporte {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 950px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    animation: aparecer 0.4s ease;
+  }
+
+  .contenidoReporte h2 {
+    text-align: center;
+    font-family: 'Kaushan Script', cursive;
+    text-shadow: 0 0 8px rgba(255,255,255,0.6);
+    margin-bottom: 5px;
+  }
+
+  .btnCerrarModal {
+    align-self: flex-end;
+    background: red;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  .btnCerrarModal:hover { background: #ff6f6f; }
+
+  .filtrosReporte {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .filtrosReporte select, .filtrosReporte input {
+    padding: 7px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-weight: 500;
+  }
+  .filtrosReporte input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+
+  .btnAccionReporte {
+    padding: 7px 15px;
+    background: #ffb347;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .btnAccionReporte:hover { background: #ffcc6f; }
+
+  .btnDescargar {
+    padding: 7px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .btnDescargar.pdf { background: #e74c3c; }
+  .btnDescargar.excel { background: #27ae60; }
+  .btnDescargar:hover { transform: scale(1.05); }
+
+  .tablaReporteContainer {
+    overflow-y: auto;
+    max-height: 400px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    padding: 10px;
+  }
+
+  .tablaBonita {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .tablaBonita thead {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+  }
+  .tablaBonita th {
+    padding: 10px;
+    text-align: left;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .tablaBonita td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.9rem;
+  }
+  .tablaBonita tr:hover {
+    background: rgba(255,255,255,0.1);
+    transition: 0.3s;
+  }
+
+  #alertaStock {
+  animation: parpadeo 1.5s infinite alternate;
+}
+
+@keyframes parpadeo {
+  0% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.3); transform: scale(1); }
+  100% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.8); transform: scale(1.05); }
+}
+
+  </style>
+</head>
+
+<body>
+  <div id="cargando">Verificando sesión, por favor espere...</div>
+
+  <div id="contenido" style="display:none;">
+    <header>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="img/logo.png" alt="Nova Salud" class="logo" id="logoBtn">
+        <h1>Nova Salud</h1>
+      </div>
+
+      <nav id="menuNavegacion">
+        <button id="btnInicio">🏠 Inicio</button>
+        <button id="btnInventario">📦 Inventario</button>
+        <button id="btnVentas">💰 Ventas</button>
+        <button id="btnClientes">👥 Clientes</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <h2>Bienvenido al Sistema Nova Salud</h2>
+        <p>Gestione su inventario, ventas y clientes de forma rápida y eficiente.</p>
+        <img src="img/doctor.jpg" alt="Logo Nova Salud" class="main-logo">
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Perfil -->
+  <div id="perfilModal">
+    <div class="perfil-contenido">
+      <button class="cerrarPerfil" id="cerrarPerfil">&times;</button>
+      <h2>Mi Perfil</h2>
+      <p><strong>Nombre:</strong> <span id="perfilNombre"></span></p>
+      <p><strong>Correo:</strong> <span id="perfilCorreo"></span></p>
+      <p><strong>Rol:</strong> <span id="perfilRol"></span></p>
+    </div>
+  </div>
+
+  <!-- Modal Reportes -->
+  <div id="modalReporte">
+    <div class="contenidoReporte">
+      <button id="cerrarReporte" class="btnCerrarModal">✖</button>
+      <h2>📊 Reportes del Sistema</h2>
+      <div class="filtrosReporte">
+        <select id="tipoReporte">
+          <option value="ventas">Ventas</option>
+          <option value="clientes">Clientes</option>
+          <option value="productos">Productos</option>
+        </select>
+        <input type="date" id="fechaInicio">
+        <input type="date" id="fechaFin">
+        <button id="btnGenerarReporte" class="btnAccionReporte">🔍 Generar</button>
+        <button id="btnPdfReporte" class="btnDescargar pdf">⬇️ PDF</button>
+        <button id="btnExcelReporte" class="btnDescargar excel">⬇️ Excel</button>
+      </div>
+      <div class="tablaReporteContainer">
+        <table class="tablaBonita">
+          <thead>
+            <tr><th>#</th><th>Tipo</th><th>Fecha</th><th>Detalle</th></tr>
+          </thead>
+          <tbody id="bodyReporte"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  let usuarioAutenticado = null;
+
+  async function verificarSesion() {
+    try {
+      const res = await fetch('http://localhost:4000/api/usuarios/perfil', { method:'GET', credentials:'include' });
+      if(!res.ok){ bloquearAccesoNoAutorizado(); return; }
+      const usuario = await res.json();
+      usuarioAutenticado = usuario;
+      document.getElementById('cargando').style.display='none';
+      document.getElementById('contenido').style.display='block';
+      document.body.style.overflow='auto';
+      const nav = document.getElementById('menuNavegacion');
+      if(usuario.rol==='admin'){
+        const btnMed = document.createElement('button');
+        btnMed.textContent='💊 Registrar Medicamento';
+        btnMed.style.backgroundColor='#d6a5f2';
+        btnMed.onclick=()=>location.href='inventario.html';
+        nav.appendChild(btnMed);
+
+        const btnUsuarios=document.createElement('button');
+        btnUsuarios.textContent='👥 Usuarios';
+        btnUsuarios.style.backgroundColor='#a7e5f5';
+        btnUsuarios.onclick=()=>location.href='usuarios.html';
+        nav.appendChild(btnUsuarios);
+
+        const btnReportes=document.createElement('button');
+        btnReportes.textContent='📊 Reportes';
+        btnReportes.style.backgroundColor='#ffc107';
+        btnReportes.onclick=()=>document.getElementById('modalReporte').style.display='flex';
+        nav.appendChild(btnReportes);
+      }
+      activarBotones();
+    } catch(err){ console.error(err); bloquearAccesoNoAutorizado(); }
+    if (usuarioAutenticado.rol === 'admin') {
+  verificarStockBajo(); // ✅ Llama correctamente a la alerta de stock
+}
+
+  }
+  async function verificarStockBajo() {
+  try {
+    const res = await fetch('http://localhost:4000/api/inventario/stock-bajo', { credentials: 'include' });
+    if (!res.ok) {
+      console.warn('No se pudo obtener productos de stock bajo');
+      return;
+    }
+
+    const productos = await res.json();
+
+    // Si no hay productos, no mostrar nada
+    if (!Array.isArray(productos) || productos.length === 0) {
+      console.log('No hay productos con stock bajo');
+      return;
+    }
+
+    // Mostrar alerta flotante
+    const alerta = document.getElementById('alertaStock');
+    alerta.style.display = 'block';
+    alerta.onclick = () => {
+      alerta.style.display = 'none';
+      document.getElementById('modalStock').style.display = 'flex';
+    };
+
+    // Llenar el modal con los productos reales
+    const lista = document.getElementById('listaStock');
+    lista.innerHTML = '';
+
+    productos.forEach(p => {
+      const li = document.createElement('li');
+      li.style.padding = '8px 0';
+      li.style.borderBottom = '1px solid rgba(255,255,255,0.2)';
+      li.textContent = `${p.nombre} — Stock actual: ${p.stock}`;
+      lista.appendChild(li);
+    });
+
+    // Botones del modal
+    document.getElementById('cerrarStock').onclick = () => document.getElementById('modalStock').style.display = 'none';
+    document.getElementById('btnRecargarStock').onclick = () => {
+      document.getElementById('modalStock').style.display = 'none';
+      location.href = 'inventario.html';
+    };
+
+    const modal = document.getElementById('modalStock');
+    modal.onclick = e => { if (e.target === modal) modal.style.display = 'none'; };
+
+  } catch (err) {
+    console.error('Error al verificar stock bajo:', err);
+  }
+}
+
+
+
+
+  function bloquearAccesoNoAutorizado(){ document.body.innerHTML=''; window.location.href='login.html'; }
+  function bloquearRetroceso(){ window.history.pushState(null,'',window.location.href); window.onpopstate=()=>window.history.pushState(null,'',window.location.href); }
+
+  function activarBotones(){
+    const botones={
+      logo:document.getElementById('logoBtn'),
+      inicio:document.getElementById('btnInicio'),
+      inventario:document.getElementById('btnInventario'),
+      ventas:document.getElementById('btnVentas'),
+      clientes:document.getElementById('btnClientes')
+    };
+    for(const [nombre,btn] of Object.entries(botones)){
+      btn.onclick=()=>{ 
+        if(!usuarioAutenticado){ bloquearAccesoNoAutorizado(); return; }
+        if(nombre==='logo'){ mostrarPerfil(); }
+        else{ if(nombre==='inicio') location.href='index.html';
+              else location.href=`${nombre}.html`; }
+      };
+    }
+  }
+
+  function mostrarPerfil(){
+    if(!usuarioAutenticado) return;
+    document.getElementById('perfilNombre').textContent=usuarioAutenticado.nombre;
+    document.getElementById('perfilCorreo').textContent=usuarioAutenticado.correo || 'No registrado';
+    document.getElementById('perfilRol').textContent=usuarioAutenticado.rol;
+    const modal=document.getElementById('perfilModal');
+    modal.style.display='flex';
+    document.getElementById('cerrarPerfil').onclick=()=>modal.style.display='none';
+    modal.onclick=e=>{ if(e.target===modal) modal.style.display='none'; };
+  }
+
+  document.getElementById('btnCerrarSesion').addEventListener('click', async ()=>{
+    await fetch('http://localhost:4000/api/usuarios/logout',{method:'POST',credentials:'include'});
+    bloquearAccesoNoAutorizado();
+  });
+
+  // 🔹 REPORTES
+  document.getElementById('cerrarReporte').addEventListener('click', () => {
+    document.getElementById('modalReporte').style.display = 'none';
+  });
+
+  document.getElementById('btnGenerarReporte').addEventListener('click', async () => {
+    const tipo = document.getElementById('tipoReporte').value;
+    const inicio = document.getElementById('fechaInicio').value;
+    const fin = document.getElementById('fechaFin').value;
+    if (!inicio || !fin) return alert('Seleccione un rango de fechas');
+
+    try {
+      const res = await fetch(`http://localhost:4000/api/reportes/${tipo}?fechaInicio=${inicio}&fechaFin=${fin}`);
+      if (!res.ok) return alert('Error generando reporte');
+      const datos = await res.json();
+      const tbody = document.getElementById('bodyReporte');
+      tbody.innerHTML = '';
+
+      if (datos.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">No hay resultados</td></tr>`;
+        return;
+      }
+
+      datos.forEach((v, i) => {
+  const tr = document.createElement('tr');
+
+  if(tipo === 'ventas'){
+    const producto = v.producto?.nombre || v.nombreProducto || '-';
+    const cantidad = v.cantidad || v.unidades || '-';
+    const tipoUnidad = v.tipoUnidad || v.unidad || '-';
+    const total = v.total ? v.total.toFixed(2) : '-';
+    const fecha = v.fecha ? new Date(v.fecha).toLocaleString() : '-';
+
+    tr.innerHTML = `
+      <td>${i + 1}</td>
+      <td>${tipo}</td>
+      <td>${fecha}</td>
+      <td>
+        <div style="font-weight:600;">${producto}</div>
+        <small>Cantidad: ${cantidad} ${tipoUnidad}</small><br>
+        <small>Total: <strong>S/${total}</strong></small>
+      </td>
+    `;
+  } else if(tipo === 'clientes'){
+    const fecha = v.fechaRegistro ? new Date(v.fechaRegistro).toLocaleString() : '-';
+    tr.innerHTML = `
+      <td>${i + 1}</td>
+      <td>${tipo}</td>
+      <td>${fecha}</td>
+      <td>
+        <div style="font-weight:600;">${v.nombre || '-'}</div>
+        <small>Correo: ${v.correo || '-'}</small><br>
+        <small>Teléfono: ${v.telefono || '-'}</small>
+      </td>
+    `;
+} else if(tipo === 'productos'){
+    const fecha = v.fechaRegistro ? new Date(v.fechaRegistro).toLocaleString() : '-';
+    tr.innerHTML = `
+      <td>${i + 1}</td>
+      <td>${tipo}</td>
+      <td>${fecha}</td>
+      <td>
+        <div style="font-weight:600;">${v.nombre || '-'}</div>
+        <small>Stock: ${v.stock || '-'}</small><br>
+        <small>Precio: S/${v.precio?.toFixed(2) || '-'}</small>
+      </td>
+    `;
+}
+
+  tbody.appendChild(tr);
+});
+
+    } catch (e) {
+      console.error(e);
+      alert('Error al generar el reporte');
+    }
+  });
+
+  document.getElementById('btnPdfReporte').addEventListener('click', () => {
+    const tipo = document.getElementById('tipoReporte').value;
+    const inicio = document.getElementById('fechaInicio').value;
+    const fin = document.getElementById('fechaFin').value;
+    if (!inicio || !fin) return alert('Seleccione fechas');
+    window.open(`http://localhost:4000/api/reportes/${tipo}?fechaInicio=${inicio}&fechaFin=${fin}&formato=pdf`, '_blank');
+  });
+
+  document.getElementById('btnExcelReporte').addEventListener('click', () => {
+    const tipo = document.getElementById('tipoReporte').value;
+    const inicio = document.getElementById('fechaInicio').value;
+    const fin = document.getElementById('fechaFin').value;
+    if (!inicio || !fin) return alert('Seleccione fechas');
+    window.open(`http://localhost:4000/api/reportes/${tipo}?fechaInicio=${inicio}&fechaFin=${fin}&formato=excel`, '_blank');
+  });
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    bloquearRetroceso();
+    verificarSesion();
+  });
+  </script>
+ 
+
+
+<!-- Modal Stock Bajo -->
+<div id="modalStock" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+    background: rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:2000;">
+  <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); padding:25px; border-radius:20px; width:400px; color:#fff; text-align:center; position:relative;">
+    <h2>⚠️ Productos con Stock Bajo</h2>
+    <ul id="listaStock" style="list-style:none; padding:0; max-height:250px; overflow-y:auto;"></ul>
+    <button id="cerrarStock" style="margin-top:15px; padding:8px 12px; border:none; border-radius:8px; background:red; color:white; cursor:pointer;">Cerrar</button>
+    <button id="btnRecargarStock" style="margin-top:15px; padding:8px 12px; border:none; border-radius:8px; background:#28a745; color:white; cursor:pointer;">Ir a Inventario</button>
+  </div>
+</div>
+
+<div id="alertaStock" style="
+  display:none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #ff4d4f;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  font-weight: 600;
+  z-index: 3000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+">
+  ⚠️ Algunos productos tienen stock bajo. Haga clic para revisar.
+</div>
+
+
+
+</body>
+</html>

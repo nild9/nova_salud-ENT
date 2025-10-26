@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>💊 Nova Salud | Inventario</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Rubik', sans-serif; }
+  body { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+  
+  header { 
+    padding: 20px 40px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05); 
+    border-bottom: 1px solid rgba(255,255,255,0.2); 
+    backdrop-filter: blur(10px); 
+  }
+  header h1 { font-size: 1.8rem; }
+  header nav button { 
+    margin-left: 10px; 
+    padding: 8px 16px; 
+    border: none; 
+    border-radius: 10px;
+    background: rgba(255,255,255,0.2); 
+    color: #fff; 
+    cursor: pointer; 
+    transition: .3s; 
+  }
+  header nav button:hover { background: rgba(255,255,255,0.35); }
+
+  main { 
+    flex: 1; 
+    padding: 40px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 30px; 
+  }
+
+  table { 
+    width: 90%; 
+    border-collapse: collapse; 
+    border-radius: 15px; 
+    overflow: hidden;
+    background: rgba(255,255,255,0.05); 
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3); 
+  }
+  th, td { padding: 15px; text-align: center; }
+  th { background: rgba(255,255,255,0.2); }
+  tbody tr:hover { background: rgba(255,255,255,0.1); }
+
+  .acciones button { 
+    margin: 3px; 
+    border: none; 
+    border-radius: 8px; 
+    padding: 6px 10px; 
+    cursor: pointer; 
+    font-weight: bold; 
+  }
+  .editar { background: #ffb74d; color: white; }
+  .eliminar { background: #e57373; color: white; }
+
+  #btnFlotante { 
+    position: fixed; 
+    bottom: 25px; 
+    right: 25px; 
+    background: #ffeb3b; 
+    border-radius: 50%;
+    width: 60px; 
+    height: 60px; 
+    border: none; 
+    font-size: 1.8rem; 
+    cursor: pointer; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4); 
+  }
+
+  .modal { 
+    display: none; 
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); 
+    backdrop-filter: blur(6px); 
+  }
+
+  .modal-content { 
+    background: rgba(255,255,255,0.12); 
+    margin: 5% auto; 
+    padding: 20px; 
+    border-radius: 15px; 
+    width: 90%; 
+    max-width: 600px; 
+    color: #fff; 
+  }
+
+  .cerrar { float: right; font-size: 1.5rem; cursor: pointer; }
+
+  /* 🔹 FORMULARIO: colores mejorados */
+  form input, form select { 
+    width: 100%; 
+    padding: 10px; 
+    margin: 8px 0; 
+    border-radius: 10px; 
+    border: none;
+    background: rgba(255,255,255,0.25); 
+    color: #000; 
+    font-weight: 500;
+  }
+
+  form input::placeholder { color: #333; }
+  form select option { color: #000; }
+
+  form button { 
+    width: 100%; 
+    padding: 12px; 
+    border: none; 
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f6d365, #fda085); 
+    color: #333; 
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: transform 0.2s ease; 
+  }
+  form button:hover { transform: scale(1.05); background: linear-gradient(135deg, #fdd67d, #ffb16f); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💊 Nova Salud</h1>
+  <nav>
+    <button onclick="location.href='index.html'">Inicio</button>
+    <!-- 🔸 Botón de cerrar sesión eliminado -->
+  </nav>
+</header>
+
+<main>
+  <h2>Gestión Moderna de Productos</h2>
+
+  <!-- 🔹 Campo de búsqueda -->
+  <input 
+    type="text" 
+    id="buscador" 
+    placeholder="🔍 Buscar medicamento o categoría..." 
+    style="width: 90%; max-width: 600px; padding: 10px; border-radius: 10px; border: none; 
+           background: rgba(255,255,255,0.2); color: #fff; font-size: 1rem; margin-bottom: 15px; text-align: center;"
+  >
+
+  <table id="tablaProductos">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Presentaciones</th>
+        <th>Stock</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</main>
+
+
+<button id="btnFlotante">+</button>
+
+<div id="modalFormulario" class="modal">
+  <div class="modal-content">
+    <span class="cerrar">&times;</span>
+    <h2>Registrar / Editar Producto</h2>
+    <form id="formProducto">
+      <input type="hidden" id="idProducto">
+      <input type="text" id="nombre" placeholder="Nombre del medicamento" required>
+      <select id="categoria" required>
+        <option value="">Seleccione categoría</option>
+        <option value="Antibiótico">Antibiótico</option>
+        <option value="Analgésico">Analgésico</option>
+        <option value="Antiinflamatorio">Antiinflamatorio</option>
+        <option value="Vitaminas">Vitaminas</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <input type="text" id="otraCategoria" placeholder="Otra categoría" style="display:none">
+      <input type="number" id="stock" placeholder="Stock total en unidades" min="0" required>
+      <input type="number" id="precioCapsula" placeholder="Precio por cápsula (S/)" min="0">
+      <input type="number" id="unidadesCaja" placeholder="Unidades por caja" min="1">
+      <input type="number" id="precioCaja" placeholder="Precio por caja (S/)" min="0">
+      <button type="submit">Guardar Producto</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const API_URL = "http://localhost:4000/api/productos";
+const modal = document.getElementById("modalFormulario");
+const btnFlotante = document.getElementById("btnFlotante");
+const cerrarModal = document.querySelector(".cerrar");
+
+// Abrir/Cerrar modal
+btnFlotante.onclick = () => { 
+  modal.style.display = "block"; 
+  document.getElementById("formProducto").reset(); 
+};
+cerrarModal.onclick = () => modal.style.display = "none";
+window.onclick = e => { if (e.target == modal) modal.style.display = "none"; };
+
+// Mostrar campo "otra categoría"
+document.getElementById("categoria").addEventListener("change", function() {
+  document.getElementById("otraCategoria").style.display = this.value === "Otro" ? "block" : "none";
+});
+
+// Cargar productos
+async function cargarProductos() {
+  const res = await fetch(API_URL, { credentials: "include" });
+  const productos = await res.json();
+  const tbody = document.querySelector("#tablaProductos tbody");
+  tbody.innerHTML = "";
+
+  productos.forEach(p => {
+    const precios = p.presentaciones.map(pr => `${pr.tipo}: S/ ${pr.precio.toFixed(2)}`).join("<br>");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${p.nombre}</td>
+      <td>${p.categoria}</td>
+      <td>${precios || '-'}</td>
+      <td>${p.stock}</td>
+      <td>${new Date(p.fechaRegistro).toLocaleDateString()}</td>
+      <td class="acciones">
+        <button class="editar" onclick='editarProducto(${JSON.stringify(p)})'>✏️</button>
+        <button class="eliminar" onclick='eliminarProducto("${p._id}")'>🗑️</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// 🔍 Filtro en tiempo real sin LocalStorage
+document.getElementById("buscador").addEventListener("input", function () {
+  const texto = this.value.toLowerCase();
+  const filas = document.querySelectorAll("#tablaProductos tbody tr");
+
+  filas.forEach(fila => {
+    const nombre = fila.children[0].textContent.toLowerCase();
+    const categoria = fila.children[1].textContent.toLowerCase();
+    fila.style.display = (nombre.includes(texto) || categoria.includes(texto)) ? "" : "none";
+  });
+});
+
+
+// Eliminar producto
+async function eliminarProducto(id) {
+  if (!confirm("¿Eliminar este producto?")) return;
+  await fetch(`${API_URL}/${id}`, { method: "DELETE", credentials: "include" });
+  cargarProductos();
+}
+
+// Editar producto
+function editarProducto(p) {
+  modal.style.display = "block";
+  document.getElementById("idProducto").value = p._id;
+  document.getElementById("nombre").value = p.nombre;
+  document.getElementById("categoria").value = ["Antibiótico","Analgésico","Antiinflamatorio","Vitaminas"].includes(p.categoria) ? p.categoria : "Otro";
+  if (p.categoria === "Otro") document.getElementById("otraCategoria").style.display = "block";
+  document.getElementById("stock").value = p.stock;
+  document.getElementById("precioCapsula").value = p.presentaciones.find(x=>x.tipo==="cápsula")?.precio || "";
+  document.getElementById("precioCaja").value = p.presentaciones.find(x=>x.tipo==="caja")?.precio || "";
+  document.getElementById("unidadesCaja").value = p.presentaciones.find(x=>x.tipo==="caja")?.unidades || "";
+}
+
+// Crear/actualizar producto
+document.getElementById("formProducto").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = document.getElementById("idProducto").value;
+  const producto = {
+    nombre: document.getElementById("nombre").value,
+    categoria: document.getElementById("categoria").value === "Otro" ? document.getElementById("otraCategoria").value : document.getElementById("categoria").value,
+    stock: parseInt(document.getElementById("stock").value),
+    presentaciones: []
+  };
+
+  if (document.getElementById("precioCapsula").value)
+    producto.presentaciones.push({ tipo: "cápsula", precio: parseFloat(document.getElementById("precioCapsula").value), unidades: 1 });
+
+  if (document.getElementById("precioCaja").value && document.getElementById("unidadesCaja").value)
+    producto.presentaciones.push({
+      tipo: "caja",
+      precio: parseFloat(document.getElementById("precioCaja").value),
+      unidades: parseInt(document.getElementById("unidadesCaja").value)
+    });
+
+  const metodo = id ? "PUT" : "POST";
+  const url = id ? `${API_URL}/${id}` : API_URL;
+
+  const res = await fetch(url, {
+    method: metodo,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(producto),
+    credentials: "include"
+  });
+
+  if (res.ok) {
+    modal.style.display = "none";
+    cargarProductos();
+  } else {
+    alert("❌ Error al guardar el producto");
+  }
+});
+
+cargarProductos();
+</script>
+</body>
+</html>
